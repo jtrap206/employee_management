@@ -12,7 +12,13 @@ A small Django REST Framework project for learning how to build a REST API. It m
    pip install django djangorestframework
    ```
 
-4. Apply migrations and start the development server:
+4. Set a local Django secret key in your shell:
+
+   ```bash
+   export DJANGO_SECRET_KEY='replace-this-with-a-local-secret-key'
+   ```
+
+5. Apply migrations and start the development server:
 
    ```bash
    python manage.py migrate
