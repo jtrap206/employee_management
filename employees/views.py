@@ -6,6 +6,9 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import EmployeeSerializer
+from rest_framework.views import APIView
+from django.shortcuts import get_object_or_404
+from rest_framework import generics, mixins
 
 
 def hello(request):
@@ -91,3 +94,105 @@ def employee_detail(request, employee_id):
         employee.delete()
         
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+# class EmployeeListAPIView(APIView):
+#     def get(self, request):
+#         employees = Employee.objects.all()
+        
+#         serializer = EmployeeSerializer(
+#             employees,
+#             many=True
+#         )
+        
+#         return Response(serializer.data)
+    
+#     def post(self, request):
+#         serializer = EmployeeSerializer(data=request.data)
+        
+#         serializer.is_valid(raise_exception=True)
+        
+#         serializer.save()
+        
+#         return Response(
+#             serializer.data,
+#             status=status.HTTP_201_CREATED
+#         )
+
+class EmployeeListAPIView(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    generics.GenericAPIView
+):
+    queryset = Employee.objects.all()
+    serializer_class= EmployeeSerializer
+    
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+    
+    def post(self, request, *args, **kwargs):
+            return self.create(request, *args, **kwargs)
+        
+# class EmployeeDetailAPIView(APIView):
+#     def get(self, request, employee_id):
+#         employee = get_object_or_404(Employee, id=employee_id)
+        
+#         serializer = EmployeeSerializer(employee)
+        
+#         return Response(serializer.data)
+    
+#     def put(self, request, employee_id):
+#         employee = get_object_or_404(Employee, id=employee_id)
+        
+#         serializer = EmployeeSerializer(
+#             employee,
+#             data=request.data
+#         )
+        
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+        
+#         return Response(serializer.data)
+    
+#     def patch(self, request, employee_id):
+#         employee = get_object_or_404(Employee, id=employee_id)
+        
+#         serializer = EmployeeSerializer(
+#             employee,
+#             data=request.data,
+#             partial=True
+#         )
+        
+#         serializer.is_valid()
+#         serializer.save
+        
+#         return Response(serializer.data)
+    
+#     def delete(self, request, employee_id):
+#         employee = get_object_or_404(Employee, id=employee_id)
+#         employee.delete
+        
+#         return Response(status=status.HTTP_204_NO_CONTENT)
+
+class EmployeeDetailAPIView(
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    generics.GenericAPIView
+):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+    
+    lookup_field = "pk"
+    lookup_url_kwarg = "employee_id"
+    
+    def get(self, request, *args, **kwargs):
+        return self.retrieve(request, *args, **kwargs)
+    
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+    
+    def patch(self, request, *args, **kwargs):
+        return self.partial_update(request, *args, **kwargs)
+    
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)
