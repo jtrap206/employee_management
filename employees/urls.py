@@ -3,6 +3,7 @@ from . import views
 from .views import EmployeeViewSet
 from rest_framework.routers import DefaultRouter
 
+# Create a router and register our ViewSets with it.
 router = DefaultRouter()
 
 router.register(
@@ -11,6 +12,7 @@ router.register(
     basename="employee"
 )
 
+# The API URLs are now determined automatically by the router.
 urlpatterns = router.urls
 
 

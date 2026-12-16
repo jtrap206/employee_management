@@ -159,3 +159,16 @@ class EmployeeViewSet(viewsets.ModelViewSet):
         
         serializer = self.get_serializer(employee)
         return Response(serializer.data)
+    
+    @action(detail=False, methods=["get"])
+    def inactive(self, request):
+        employees = self.get_queryset().filter(
+            is_active = False
+        )
+        
+        serializer = self.get_serializer(
+            employees,
+            many=True
+        )
+        
+        return Response(serializer.data)
